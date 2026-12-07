@@ -1,0 +1,57 @@
+TFG - MAPA INTERACTIVO DE MADRID - VERSION 4
+
+CAMBIOS V4
+- Se recupera la densidad visual de la PEC-2: 180 partículas principales y 550 secundarias por zona (hasta 1.620 principales y 4.950 secundarias en el conjunto).
+- Las partículas principales tienen tamaños variados, halos luminosos y una animación de pulso suave.
+- Las partículas secundarias también varían ligeramente de tamaño y transparencia.
+- El color de las partículas se calcula a partir de valores locales interpolados entre los tres puntos principales más cercanos, en lugar de pintar todas las partículas de una zona con un único color.
+- El marco de la zona seleccionada se dibuja completo, por encima del mapa, para que no quede recortado por la silueta municipal.
+- Al cambiar de indicador o modificar un valor con el potenciómetro, se regeneran las partículas para actualizar sus colores.
+
+CONTROLES
+1 = Calidad del aire
+2 = Zonas verdes
+3 = Tráfico
+0 = Vista general / media ambiental
+Flechas = Mover la zona seleccionada
+R = Reiniciar datos de prueba
+
+ARDUINO
+La conexión Arduino sigue desactivada inicialmente en TFG_Mapa_Madrid.pde:
+CONECTAR_ARDUINO = true
+
+IMPORTANTE SOBRE LOS DATOS
+Los valores de las nueve zonas siguen siendo datos de prueba generados al iniciar. La variación de color entre partículas es visual y no sustituye todavía a los valores reales de la Comunidad de Madrid. Para garantizar que la media de las nueve zonas coincida exactamente con el dato regional real, hay que introducir los tres valores de referencia regionales (aire, zonas verdes y tráfico) y repartir desviaciones equilibradas entre las nueve zonas, limitadas a un máximo de 30 puntos respecto a la referencia.
+
+INSTALACIÓN
+1. Extraer la carpeta TFG_Mapa_Madrid.
+2. Abrir TFG_Mapa_Madrid.pde con Processing.
+3. Mantener madrid.geojson dentro de la carpeta data.
+4. Ejecutar el sketch.
+
+
+VERSION 5 - ACTUALIZACION LOCAL DEL POTENCIOMETRO
+- El potenciómetro modifica únicamente la zona seleccionada.
+- Se regeneran solo las partículas principales y secundarias de esa zona.
+- Las otras ocho zonas conservan posiciones, tamaños, fases y valores de sus partículas.
+
+VERSION 7 - PARTICULAS ESTATICAS AL CAMBIAR DE INDICADOR
+- Cambiar entre Aire, Zonas verdes, Tráfico y Vista general ya no regenera las partículas.
+- Se conservan las posiciones, tamaños y fases de animación de todas las partículas.
+- Al cambiar de indicador se actualizan los valores cromáticos sobre las mismas partículas.
+- El potenciómetro sigue regenerando exclusivamente las partículas de la zona seleccionada.
+- Se conserva la corrección del joystick: ejes intercambiados y eje horizontal invertido.
+
+VERSION 8 - RESUMEN SUPERIOR DE INDICADORES
+------------------------------------------
+Se incorpora en la parte superior central una banda con tres tarjetas
+permanentes: AIRE, ZONAS VERDES y TRAFICO. Cada tarjeta muestra la media
+de las nueve zonas en la escala de índice 0-100 y su nivel cualitativo.
+La tarjeta del indicador seleccionado queda resaltada. Los valores se
+actualizan cuando cambia el potenciómetro, pero cambiar de indicador no
+regenera ni desplaza las partículas.
+
+
+VERSIÓN 9
+- Se ha reservado espacio en la parte superior para las tarjetas de indicadores.
+- El mapa se redimensiona y centra en el área inferior para que la leyenda no tape Madrid.
